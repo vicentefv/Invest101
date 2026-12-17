@@ -18,6 +18,7 @@
       <button data-go="painel" aria-current="false">Painel</button>
       <button data-go="mercados" aria-current="false">Gráficos</button>
       <button data-go="calendario" aria-current="false">Calendário</button>
+      <button data-go="trading" aria-current="false">Trading</button>
       <button data-go="analise" aria-current="false">Análise</button>
       <button data-go="radar" aria-current="false">Radar</button>
       <button data-go="ferramentas" aria-current="false">Ferramentas</button>
@@ -212,6 +213,12 @@
   </section>
 
   <!-- CALENDÁRIO -->
+  <section class="view" id="v-trading" hidden>
+    <div class="vh"><div><h1>Trading</h1><p>As notícias de 2 e 3 estrelas do Investing, por hora, com o par a vigiar.</p></div>
+      <div class="tr-tools"><span class="muted" id="trRead"></span><button class="btn" data-tr="sound" aria-pressed="false">Ativar som</button><a class="btn" href="https://www.investing.com/economic-calendar/" target="_blank" rel="noopener">Abrir o Investing</a></div></div>
+    <div id="trBody"></div>
+  </section>
+
   <section class="view" id="v-calendario" hidden>
     <div class="vh"><div><h1>Calendário económico</h1><p>O que sai, quando, e que mercados tende a mexer.</p></div><span class="muted" id="calMeta"></span></div>
     <section class="panel">
@@ -229,9 +236,10 @@
       <div class="filters">
         <input class="inp search" id="q" type="search" placeholder="Procurar evento ou país (IPC, Portugal, payroll…)" aria-label="Procurar evento">
         <div class="seg" role="group" aria-label="Importância" id="fImp">
-          <button data-i="1" aria-pressed="true">Baixa</button>
-          <button data-i="2" aria-pressed="true">Média</button>
-          <button data-i="3" aria-pressed="true">Alta</button>
+          <button data-i="0" aria-pressed="true" title="Impacto 0 de 3"><span class="imp" role="img" aria-label="0 estrelas"><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i></span></button>
+          <button data-i="1" aria-pressed="true" title="Impacto 1 de 3"><span class="imp" role="img" aria-label="1 estrelas"><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i></span></button>
+          <button data-i="2" aria-pressed="true" title="Impacto 2 de 3"><span class="imp" role="img" aria-label="2 estrelas"><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i></span></button>
+          <button data-i="3" aria-pressed="true" title="Impacto 3 de 3"><span class="imp" role="img" aria-label="3 estrelas"><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i><i class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></i></span></button>
         </div>
         <div class="seg" role="group" aria-label="Estado" id="fState">
           <button data-s="all" aria-pressed="true">Todos</button>
@@ -258,48 +266,63 @@
 
   <!-- MERCADOS: terminal de gráficos -->
   <section class="view" id="v-mercados" hidden>
-    <div class="term">
-      <div class="term-main">
-        <section class="panel chartpanel">
-          <div class="ahead">
+    <div class="tvl" id="tvl">
+        <section class="panel chartpanel tv" id="tv">
+          <div class="tv-top" role="toolbar" aria-label="Barra do gráfico">
+            <button class="tv-sym" id="tvSym" title="Procurar ativo (Ctrl+K)"></button>
+            <span class="tv-sep" aria-hidden="true"></span>
+            <div class="tv-seg" id="tvTf" role="group" aria-label="Intervalo de cada vela"></div>
+            <span class="tv-sep" aria-hidden="true"></span>
+            <button class="tv-tb" id="tvType" aria-haspopup="menu" aria-label="Tipo de gráfico"></button>
+            <button class="tv-tx" id="tvInd" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18c3-1 4-9 7-9s3 6 6 6 3-8 5-9"/></svg><span>Indicadores</span></button>
+            <button class="tv-tx" id="tvCmp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg><span>Comparar</span></button>
+            <button class="tv-tx" id="tvCone" aria-pressed="false" hidden title="Onde o preço deve andar nas próximas velas, pela volatilidade recente (50% e 80% dos casos)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h7"/><path d="M10 12l11-7M10 12l11 7"/><path d="M10 12l11-3M10 12l11 3" stroke-dasharray="2 2"/></svg><span>Faixa provável</span></button>
+            <button class="tv-tx" id="tvKr" aria-pressed="false" hidden title="Estende o gráfico com a previsão do modelo Kronos"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 17.5l5-6 4 3"/><path d="M11.5 14.5l3.5-5 3 1.5 3.5-6" stroke-dasharray="1 3.6"/></svg><span>Kronos</span></button>
+            <span class="tv-fill"></span>
+            <button class="tv-tb" id="tvUndo" aria-label="Desfazer" title="Desfazer (Ctrl+Z)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+            <button class="tv-tb" id="tvRedo" aria-label="Refazer" title="Refazer (Ctrl+Y)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+            <button class="tv-tb" id="tvShot" aria-label="Guardar imagem do gráfico" title="Guardar imagem"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+            <button class="tv-tb" id="tvFull" aria-label="Ver em grande"></button>
+            <button class="help" data-help="chart" aria-label="Ajuda: gráfico">?</button>
+          </div>
+          <div class="tv-body">
+            <div class="tv-left" id="tvTools" role="toolbar" aria-orientation="vertical" aria-label="Ferramentas de desenho"></div>
+            <div class="tv-stage" id="tvStage">
+              <div class="tv-chart" id="tvChart" tabindex="0" aria-label="Gráfico interativo. Setas para andar no tempo, mais e menos para o zoom."></div>
+              <div class="tv-leg" id="tvLeg"><div class="tv-l0"></div><div class="tv-l1"></div></div>
+              <div id="tvPaneLeg"></div>
+              <div class="tv-fbar" id="tvFbar" role="toolbar" aria-label="Desenho escolhido" hidden></div>
+              <div class="tv-empty" id="tvEmpty" hidden>Sem histórico suficiente para este ativo.</div>
+              <nav class="tv-rail" id="tvRail" aria-label="Menu do painel lateral"><button data-side="lista" aria-pressed="false" title="Lista de vigilância" aria-label="Lista de vigilância"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.2" fill="currentColor"/></svg></button><button data-side="sessoes" aria-pressed="false" title="Sessões do forex" aria-label="Sessões do forex"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></button><button data-side="tecnico" aria-pressed="false" title="Resumo técnico" aria-label="Resumo técnico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/></svg></button><button data-side="fatores" aria-pressed="false" title="O que o move e correlações" aria-label="O que o move e correlações"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button><button data-side="eventos" aria-pressed="false" title="Eventos" aria-label="Eventos"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></button></nav>
+        <aside class="tvs" id="tvSide" aria-label="Painel lateral"><button class="tvs-x" data-sidex aria-label="Fechar painel" title="Fechar (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <div class="ahead tvs-head">
             <div class="ahead-id"><h2 id="aName">n/d</h2><p id="aNote" hidden></p><div class="ahead-meta" id="aAge"></div></div>
             <div class="ahead-px"><div class="big" id="aPrice">n/d</div><div class="num" id="aChg"></div></div>
           </div>
-          <div class="ctl">
-            <div class="ctl-row">
-              <div class="seg" role="group" aria-label="Intervalo de cada vela" id="tfSeg" hidden><button data-tf="m15" aria-pressed="false">15m</button><button data-tf="h1" aria-pressed="false">1h</button><button data-tf="d1" aria-pressed="true">1D</button><button data-tf="w1" aria-pressed="false">1S</button></div><div class="seg" role="group" aria-label="Intervalo do gráfico" id="rng">
-                <button data-r="7" aria-pressed="false">1S</button><button data-r="31" aria-pressed="false">1M</button><button data-r="92" aria-pressed="true">3M</button><button data-r="999" aria-pressed="false">6M</button>
-              </div><span class="sepv" aria-hidden="true"></span><div class="seg" role="group" aria-label="Tipo de gráfico" id="ctSeg"><button data-ct="line" aria-pressed="true">Linha</button><button data-ct="candle" aria-pressed="false">Velas</button></div><span class="sepv" aria-hidden="true"></span>
-              <button class="ibtn" id="indBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="indPop" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c3-1 4-9 7-9s3 6 6 6 3-8 5-9"/><path d="M3 21h18" opacity=".5"/></svg><span>Indicadores</span><b id="indN" hidden></b><svg class="ic ibtn-car" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button>
-              <div class="tgs" role="group" aria-label="Médias móveis" id="maSeg"><button class="tg" data-ma="20" aria-pressed="true" title="Média móvel dos últimos 20 fechos"><i class="tg-ln" style="--sw:var(--c1)"></i>MM20</button><button class="tg" data-ma="50" aria-pressed="false" title="Média móvel dos últimos 50 fechos"><i class="tg-ln" style="--sw:var(--c2)"></i>MM50</button></div>
-              <div class="tgs" role="group" aria-label="Sessões de mercado" id="ssSeg" hidden><button class="tg" aria-pressed="true" title="Divide o gráfico pelas sessões da Ásia, da Europa e da América"><i class="tg-ss" aria-hidden="true"><i></i><i></i><i></i></i>Sessões</button></div>
-              <div class="cmpbar" id="cmpA"></div>
-              <button class="kbtn" id="kBtn" aria-pressed="false" hidden title="Estende o gráfico com a previsão do modelo Kronos"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17.5l5-6 4 3"/><path d="M11.5 14.5l3.5-5 3 1.5 3.5-6" stroke-dasharray="1 3.6"/></svg><span>Previsão Kronos</span></button><button class="help" data-help="chart" aria-label="Ajuda: gráfico">?</button>
+          <div class="tvs-body">
+            <div class="tvs-p" data-p="lista"><aside class="picker" id="picker" aria-label="Lista de vigilância"><div class="pb pk-empty"><div class="empty">Sem cotações.</div></div></aside></div>
+            <div class="tvs-p" data-p="sessoes" hidden><section class="fxh" id="fxHours" aria-label="Sessões do forex"></section></div>
+            <div class="tvs-p" data-p="tecnico" hidden><div class="ph"><h2>Resumo técnico <button class="help" data-help="tech" aria-label="Ajuda: resumo técnico">?</button></h2><span class="meta">sobre fechos diários</span></div>
+          <div id="tgauge"></div>
+          <div class="tech" id="tech"></div></div>
+            <div class="tvs-p" data-p="fatores" hidden><div class="ph"><h2>O que o move <button class="help" data-help="sens" aria-label="Ajuda: sensibilidade">?</button></h2></div><div class="pb"><div class="bars" id="aBars"></div></div><div class="ph"><h2>Anda com… <button class="help" data-help="corr" aria-label="Ajuda: correlação">?</button></h2><span class="meta">correlação a 60 dias</span></div><div class="pb"><div class="bars" id="aCorr"></div></div></div>
+            <div class="tvs-p" data-p="eventos" hidden><div class="ph"><h2>Próximos eventos</h2></div><div id="aWatch"></div><div class="ph"><h2>Surpresas recentes <button class="help" data-help="surprise" aria-label="Ajuda: surpresas">?</button></h2></div><div id="aRecent"></div></div>
+          </div>
+        </aside>
             </div>
           </div>
-          <div class="ipop" id="indPop" role="dialog" aria-label="Indicadores do gráfico" tabindex="-1" hidden></div>
-          <div class="chartwrap">
-            <div class="ztool" id="ztool" role="group" aria-label="Zoom e deslocamento" hidden><button data-z="in" aria-label="Aproximar" title="Aproximar"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></button><button data-z="out" aria-label="Afastar" title="Afastar"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"/></svg></button><button data-z="left" aria-label="Recuar no tempo" title="Recuar no tempo"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button><button data-z="right" aria-label="Avançar no tempo" title="Avançar no tempo"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button><button data-z="end" aria-label="Voltar ao mais recente" title="Voltar ao mais recente"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path d="M189.66,122.34a8,8,0,0,1,0,11.32l-72,72a8,8,0,0,1-11.32-11.32L164.69,136H32a8,8,0,0,1,0-16H164.69L106.34,61.66a8,8,0,0,1,11.32-11.32ZM216,32a8,8,0,0,0-8,8V216a8,8,0,0,0,16,0V40A8,8,0,0,0,216,32Z"/></svg></button></div>
-            <div class="chartbox" id="chartbox"><div class="clg" id="clg" aria-hidden="true"></div><svg id="chart" height="300" role="img" aria-label="Gráfico de preço"></svg><div class="tip" id="tip"></div></div>
+          <div class="tv-bot">
+            <div class="tv-seg" id="tvRng" role="group" aria-label="Quanto tempo mostrar"></div>
+            <span class="tv-fill"></span>
+            <span class="tv-clock" id="tvClock"></span>
+            <span class="tv-sep" aria-hidden="true"></span>
+            <button class="tv-sb" id="tv-pct" aria-pressed="false" title="Escala em percentagem">%</button>
+            <button class="tv-sb" id="tv-log" aria-pressed="false" title="Escala logarítmica">log</button>
+            <button class="tv-sb" id="tv-auto" title="Repor a vista (Alt+R)">auto</button>
           </div>
-          <div class="rangebar" id="rangebar" hidden><div class="seg" role="group" aria-label="Quanto histórico mostrar" id="qr"></div><span class="rb-r" id="rbR"></span></div>
-          <div class="legend"><span class="lg-ev" id="eLeg"><b>Eventos de alto impacto</b><span><i style="background:var(--up)"></i>puxou para cima</span><span><i style="background:var(--down)"></i>puxou para baixo</span><span><i style="background:var(--warn)"></i>por sair</span></span><span id="iLeg" style="display:contents"></span><span id="sLeg" hidden><i class="zsw" style="background:var(--s-asia)"></i><i class="zsw" style="background:var(--s-eu)"></i><i class="zsw" style="background:var(--s-us)"></i>Sessões de Tóquio, Londres e Nova Iorque</span><span id="vLeg" hidden><i class="vbar"></i>Volume de cada vela</span><span id="kLeg" hidden><i class="ln kln"></i>Previsão média <i class="kband"></i>50% e 80% das trajetórias<b id="kFlag"></b></span></div>
-          <div class="stats" id="stats"></div>
-          <p class="afoot" id="cNote" hidden></p>
+          <div class="tv-pop" id="tvPop" hidden></div>
+          <div class="tv-dlg" id="tvDlg" hidden></div>
         </section>
-        <section class="panel">
-          <div class="ph"><h2>Resumo técnico <button class="help" data-help="tech" aria-label="Ajuda: resumo técnico">?</button></h2><span class="meta">sobre fechos diários</span></div>
-          <div id="tgauge"></div>
-          <div class="tech" id="tech"></div>
-        </section>
-        <div class="g g-2">
-          <section class="panel"><div class="ph"><h2>O que o move <button class="help" data-help="sens" aria-label="Ajuda: sensibilidade">?</button></h2></div><div class="pb"><div class="bars" id="aBars"></div></div></section>
-          <section class="panel"><div class="ph"><h2>Anda com… <button class="help" data-help="corr" aria-label="Ajuda: correlação">?</button></h2><span class="meta">correlação a 60 dias</span></div><div class="pb"><div class="bars" id="aCorr"></div></div></section>
-          <section class="panel"><div class="ph"><h2>Próximos eventos</h2></div><div id="aWatch"></div></section>
-          <section class="panel"><div class="ph"><h2>Surpresas recentes <button class="help" data-help="surprise" aria-label="Ajuda: surpresas">?</button></h2></div><div id="aRecent"></div></section>
-        </div>
-      </div>
-      <aside class="panel picker" id="picker" aria-label="Lista de vigilância"><div class="pb pk-empty"><div class="empty">Sem cotações.</div></div></aside>
     </div>
   </section>
 

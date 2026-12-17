@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path');
 const src=f=>fs.readFileSync(path.join(__dirname,'src',f),'utf8');
 const vend=f=>fs.readFileSync(path.join(__dirname,'src','vendor',f),'utf8');
 const fonts='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&family=Hanken+Grotesk:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&display=swap">';
-const page=`<title>Invest101</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${fonts}\n<style>\n${src('style.css')}${src('theme.css')}${src('motion3.css')}${src('markets.css')}${src('learn.css')}${src('home.css')}${src('globe.css')}</style>\n\n${src('body.html')}\n<script>\n${vend('d3-array.min.js')}\n${vend('d3-geo.min.js')}\n${vend('topojson-client.min.js')}\n${src('globe-data.js')}\n${src('globe-core.js')}\n${src('app1.js')}\n${src('learn-core.js')}\n${src('learn-data.js')}
+const page=`<title>Invest101</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${fonts}\n<style>\n${src('style.css')}${src('theme.css')}${src('motion3.css')}${src('markets.css')}${src('learn.css')}${src('home.css')}${src('globe.css')}${src('tv.css')}${src('trade.css')}</style>\n\n${src('body.html')}\n<script>\n${vend('d3-array.min.js')}\n${vend('d3-geo.min.js')}\n${vend('topojson-client.min.js')}\n${src('chart-engine.js')}\n${src('globe-data.js')}\n${src('globe-core.js')}\n${src('app1.js')}\n${src('tv-core.js')}\n${src('learn-core.js')}\n${src('learn-data.js')}
 ${src('learn-mod-fundamentos.js')}
 ${src('learn-mod-mercados.js')}
 ${src('learn-mod-produtos.js')}
@@ -17,7 +17,9 @@ ${src('learn-mod-tecnica.js')}
 ${src('learn-mod-psicologia.js')}
 ${src('learn-mod-planeamento.js')}
 ${src('learn-mod-glossario.js')}
-${src('learn-data-z.js')}\n${src('learn.js')}\n${src('motion3.js')}\n${src('home.js')}\n${src('globe.js')}\n${src('app2.js')}\n${src('bars.js')}\n${src('indic.js')}\n${src('motion.js')}\n${src('motion2.js')}</script>\n`;
+${src('learn-data-z.js')}\n${src('learn.js')}\n${src('motion3.js')}\n${src('home.js')}\n${src('globe.js')}\n${src('trade-core.js')}\n${src('trade.js')}\n${src('app2.js')}\n${src('tv.js')}
+${src('cal-core.js')}
+${src('live.js')}\n${src('motion.js')}\n${src('motion2.js')}</script>\n`;
 fs.mkdirSync(path.join(__dirname,'dist'),{recursive:true});
 fs.writeFileSync(path.join(__dirname,'dist','index.html'),page);
 console.log('dist/index.html',Buffer.byteLength(page),'bytes');

@@ -1,0 +1,39 @@
+{
+ "SYM": {
+  "SPX": "^GSPC",
+  "NDX": "^NDX",
+  "DJI": "^DJI",
+  "DAX": "^GDAXI",
+  "ESTX50": "^STOXX50E",
+  "PSI": "PSI20.LS",
+  "NIKKEI": "^N225",
+  "US2Y": "2YY=F",
+  "US10Y": "^TNX",
+  "EURUSD": "EURUSD=X",
+  "GBPUSD": "GBPUSD=X",
+  "USDJPY": "JPY=X",
+  "USDCAD": "CAD=X",
+  "DXY": "DX-Y.NYB",
+  "BRENT": "BZ=F",
+  "WTI": "CL=F",
+  "NATGAS": "NG=F",
+  "GOLD": "GC=F",
+  "SILVER": "SI=F",
+  "COPPER": "HG=F",
+  "BTC": "BTC-USD",
+  "ETH": "ETH-USD",
+  "SOL": "SOL-USD"
+ },
+ "DEC": {
+  "EURUSD": 5,
+  "GBPUSD": 5,
+  "USDCAD": 5,
+  "USDJPY": 3,
+  "US2Y": 3,
+  "US10Y": 3,
+  "NATGAS": 3,
+  "COPPER": 4,
+  "SILVER": 3,
+  "DXY": 3
+ }
+}

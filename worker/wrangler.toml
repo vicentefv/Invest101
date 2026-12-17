@@ -1,0 +1,4 @@
+# Worker do tempo real do Invest101. Publicar: npx wrangler login (uma vez) e depois, nesta pasta, npx wrangler deploy
+name = "invest101-live"
+main = "index.js"
+compatibility_date = "2026-11-01"

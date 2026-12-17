@@ -38,9 +38,4 @@ whenSeen($('riskBox'),()=>{ riskSeen=true; playNeedle(); });
 // ---------- linha do dia: sessões a preencher quando o painel aparece ----------
 whenSeen($('timeline'),()=>{ const el=$('timeline'); el.classList.add('go'); setTimeout(()=>el.classList.remove('go'),1500); });
 
-// ---------- gráfico: a linha desenha-se e o último preço pulsa ----------
-{ const _dc=drawChart; drawChart=function(animate){ _dc(animate); const p=$('cline'); if(!p||!chartState) return; const last=chartState.pts[chartState.pts.length-1];
-    $('chart').insertAdjacentHTML('beforeend',`<circle class="lp" cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4" fill="none" style="stroke:${p.style.stroke}" stroke-width="1.5"/>`);
-    if(!animate||!p.getTotalLength) return; const L=p.getTotalLength(); p.animate([{strokeDasharray:L,strokeDashoffset:L},{strokeDasharray:L,strokeDashoffset:0}],{duration:600,easing:EO});
-    $('chart').querySelector('path[fill="url(#cg)"]')?.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'}); }; }
 })();

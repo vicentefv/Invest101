@@ -9,3 +9,7 @@ tools/backtests/
 .claude/
 .impeccable/
 vendor/Kronos/
+.playwright-mcp/
+worker/.wrangler/
+node_modules/
+Claude outputs/

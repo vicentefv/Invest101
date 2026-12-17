@@ -35,8 +35,6 @@ let lastAsset=null;
     const y=q.kind==='yield',to=+q.price,from=to*.985,d=qDec(q),t0=performance.now(),fmt=v=>y?nf(v,2)+'%':nf(v,d);
     const step=t=>{ const k=Math.min(1,(t-t0)/420); if(st.asset!==id) return; el.textContent=fmt(from+(to-from)*(1-Math.pow(1-k,4))); if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }; }
 
-// ---------- velas: entram em cascata da esquerda para a direita ----------
-{ const _d=drawChart; drawChart=function(animate){ _d(animate); if(!animate||!chartState?.candle) return; const cs=document.querySelectorAll('#chart .cnd'),step=Math.min(14,420/cs.length); cs.forEach((g,i)=>g.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:280,delay:i*step,easing:EO,fill:'backwards'})); }; }
 
 // ---------- favoritos e escolhas do radar: o elemento salta ao ser marcado ----------
 const pop=el=>el?.animate([{transform:'scale(1)'},{transform:'scale(1.32)',offset:.4},{transform:'scale(1)'}],{duration:340,easing:EO});

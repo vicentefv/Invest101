@@ -3,20 +3,13 @@
 // Uso: node fetch-ohlc.js <pasta de saída>
 const fs=require('fs'),path=require('path'),https=require('https');
 const out=process.argv[2]||'.';
-const SYM={SPX:'^GSPC',NDX:'^NDX',DJI:'^DJI',DAX:'^GDAXI',ESTX50:'^STOXX50E',PSI:'PSI20.LS',NIKKEI:'^N225',US2Y:'2YY=F',US10Y:'^TNX',
-  EURUSD:'EURUSD=X',GBPUSD:'GBPUSD=X',USDJPY:'JPY=X',USDCAD:'CAD=X',DXY:'DX-Y.NYB',BRENT:'BZ=F',WTI:'CL=F',NATGAS:'NG=F',GOLD:'GC=F',SILVER:'SI=F',COPPER:'HG=F',BTC:'BTC-USD',ETH:'ETH-USD',SOL:'SOL-USD'};
-const DEC={EURUSD:5,GBPUSD:5,USDCAD:5,USDJPY:3,US2Y:3,US10Y:3,NATGAS:3,COPPER:4,SILVER:3,DXY:3};
+// símbolos do Yahoo e casas decimais: partilhados com o Worker do tempo real (worker/index.js)
+const {SYM,DEC}=require('./symbols.json');
 // intervalo do Yahoo, período pedido, número máximo de velas guardadas
-const TF={m15:['15m','5d',480],h1:['60m','1mo',400],d1:['1d','2y',400],w1:['1wk','10y',300]};
-const STEP={'15m':900,'60m':3600,'1d':86400,'1wk':604800};
+const TF={m5:['5m','5d',480],m15:['15m','5d',480],h1:['60m','1mo',400],d1:['1d','2y',400],w1:['1wk','10y',300]};
 const get=u=>new Promise((res,rej)=>{ const rq=https.get(u,{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36',Accept:'application/json'},timeout:20000},r=>{ let d=''; r.on('data',c=>d+=c); r.on('end',()=>r.statusCode===200?res(d):rej(new Error('HTTP '+r.statusCode))); }); rq.on('error',rej); rq.on('timeout',()=>rq.destroy(new Error('timeout'))); });
-async function bars(sym,iv,rg,max,dec){ const j=JSON.parse(await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=${iv}&range=${rg}`)),r=j.chart&&j.chart.result&&j.chart.result[0]; if(!r||!r.timestamp) throw new Error('sem dados');
-  const q=r.indicators.quote[0],k=10**dec,f=v=>Math.round(v*k)/k,o={t:[],o:[],h:[],l:[],c:[],v:[]};
-  r.timestamp.forEach((t,i)=>{ const a=q.open[i],b=q.high[i],c=q.low[i],d=q.close[i]; if([a,b,c,d].some(v=>v==null||!isFinite(v))||d<=0) return; o.t.push(t); o.o.push(f(a)); o.h.push(f(Math.max(a,b,c,d))); o.l.push(f(Math.min(a,b,c,d))); o.c.push(f(d)); o.v.push(Math.round(q.volume?.[i]||0)); });
-  // o Yahoo acrescenta um último ponto com a hora atual: se cair dentro da vela anterior, é essa vela ainda a decorrer e junta-se a ela
-  const n=o.t.length,step=STEP[iv]; if(n>1&&o.t[n-1]%900&&o.t[n-1]-o.t[n-2]<step){ o.h[n-2]=Math.max(o.h[n-2],o.h[n-1]); o.l[n-2]=Math.min(o.l[n-2],o.l[n-1]); o.c[n-2]=o.c[n-1]; o.v[n-2]+=o.v[n-1]; for(const key of Object.keys(o)) o[key].pop(); }
-  for(const key of Object.keys(o)) o[key]=o[key].slice(-max); if(!o.v.some(Boolean)) delete o.v;  // câmbios e yields não têm volume
-  if(o.t.length<5) throw new Error('poucas velas'); return o; }
+const {shapeBars}=require('./ohlc-core.js');
+async function bars(sym,iv,rg,max,dec){ const j=JSON.parse(await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=${iv}&range=${rg}`)); return shapeBars(j.chart&&j.chart.result&&j.chart.result[0],iv,max,dec); }
 // Dia de negociação de câmbios: das 17h00 às 17h00 de Nova Iorque (as velas de domingo à noite pertencem a segunda-feira; as de sexta depois das 17h ficam na sexta).
 // Devolve o dia em dias desde 1970. Usa o fuso de Nova Iorque e não um desvio fixo, porque os EUA e a Europa mudam a hora em datas diferentes.
 const nyF=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit'});

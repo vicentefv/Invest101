@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Trading Notícias",
+  "version": "1.0.0",
+  "description": "Lê o calendário económico que tens aberto no Investing e mostra-o no separador Trading do Invest101. Os dados ficam só neste browser.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://www.investing.com/economic-calendar*", "https://vicentefv.github.io/Invest101/*", "file:///*/Invest101/dist/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Ler as notícias de hoje" },
+  "content_scripts": [
+    { "matches": ["https://www.investing.com/economic-calendar*"], "js": ["read.js"], "run_at": "document_idle" },
+    { "matches": ["https://vicentefv.github.io/Invest101/*", "file:///*/Invest101/dist/*"], "js": ["bridge.js"], "run_at": "document_idle" }
+  ]
+}

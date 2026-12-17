@@ -1,6 +1,6 @@
 // ================= Movimento partilhado: texto cinético, scroll-scrub, cortina entre vistas, cursor =================
 // Tudo só com transform/opacity/clip-path. Com prefers-reduced-motion fica no estado final, sem movimento.
-const M3_COL={inicio:'var(--yellow)',aprender:'var(--blue)',painel:'var(--red)',mercados:'var(--green)',calendario:'var(--yellow)',analise:'var(--blue)',radar:'var(--red)',ferramentas:'var(--green)',diario:'var(--blue)',metodo:'var(--yellow)'};
+const M3_COL={inicio:'var(--yellow)',aprender:'var(--blue)',painel:'var(--red)',mercados:'var(--green)',calendario:'var(--yellow)',trading:'var(--red)',analise:'var(--blue)',radar:'var(--red)',ferramentas:'var(--green)',diario:'var(--blue)',metodo:'var(--yellow)'};
 const m3={ready:false,busy:false,act:new Set(),loops:new Set(),lraf:0,raf:0,io:null,seen:null,mx:0,my:0,cx:0,cy:0,curRaf:0};
 const m3fine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
 
